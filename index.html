@@ -6,8 +6,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--g1:#76c43f;--g2:#b9e772;--dark:#0f4d35;--cream:#f8f6ec}
-*{box-sizing:border-box}body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--dark);
-background:repeating-conic-gradient(from 0deg at 50% 0%,#a7dd6a 0 7.5deg,#bce77e 7.5deg 15deg) fixed}
+*{box-sizing:border-box}body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--dark);background:#a7dd6a;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:0;width:300vmax;height:300vmax;z-index:-1;pointer-events:none;
+background:repeating-conic-gradient(from 0deg at 50% 50%,#a7dd6a 0 7.5deg,#bce77e 7.5deg 15deg);
+transform:translate(-50%,-50%);animation:spin 160s linear infinite;will-change:transform}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+.card,.btns a,.card li a,.top a,header img{transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease}
+.card:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 8px 0 var(--dark)}
+.btns a:hover,.btns a:focus-visible,.top a:hover,.top a:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:0 7px 0 var(--dark)}
+.card li a:hover,.card li a:focus-visible{transform:translateY(-2px) scale(1.02);box-shadow:0 4px 0 var(--dark)}
+.btns a:active,.top a:active,.card li a:active{transform:translateY(2px) scale(.98);box-shadow:0 1px 0 var(--dark)}
+header img:hover{transform:rotate(-6deg) scale(1.06)}
 header{text-align:center;padding:36px 16px 12px}
 header img{width:112px;height:112px;border-radius:50%;border:5px solid #fff;box-shadow:0 4px 0 var(--dark)}
 h1{margin:12px 0 4px;font-size:30px;color:#fff;text-shadow:0 3px 0 var(--dark),2px 0 0 var(--dark),-2px 0 0 var(--dark),0 -2px 0 var(--dark)}
